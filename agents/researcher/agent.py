@@ -14,6 +14,24 @@ except ImportError:
     pass
 # -------------------------------------------------------
 
+# --- Patch for Pydantic v2 + types.GenericAlias issue ---
+try:
+    import types
+    from pydantic._internal import _generate_schema
+    from pydantic_core import core_schema
+
+    original_unknown_type_schema = _generate_schema.GenerateSchema._unknown_type_schema
+
+    def patched_unknown_type_schema(self, obj):
+        if obj is types.GenericAlias:
+            return core_schema.is_instance_schema(obj)
+        return original_unknown_type_schema(self, obj)
+
+    _generate_schema.GenerateSchema._unknown_type_schema = patched_unknown_type_schema
+except ImportError:
+    pass
+# -------------------------------------------------------
+
 
 MODEL = "gemini-2.5-pro"
 
