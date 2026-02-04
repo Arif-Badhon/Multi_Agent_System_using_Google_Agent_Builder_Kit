@@ -1,6 +1,19 @@
 from google.adk.agents import Agent
 from google.adk.tools.google_search_tool import google_search
 
+# --- Patch for Pydantic v2 + MCP ClientSession issue ---
+try:
+    from mcp.client.session import ClientSession
+    from pydantic_core import core_schema
+
+    def _get_pydantic_core_schema__(cls, _source_type, _handler):
+        return core_schema.is_instance_schema(cls)
+
+    ClientSession.__get_pydantic_core_schema__ = classmethod(_get_pydantic_core_schema__)
+except ImportError:
+    pass
+# -------------------------------------------------------
+
 
 MODEL = "gemini-2.5-pro"
 
