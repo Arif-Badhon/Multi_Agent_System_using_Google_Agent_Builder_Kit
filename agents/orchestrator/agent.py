@@ -97,13 +97,16 @@ escalation_checker = EscalationChecker(name="escalation_checker")
 
 # --- Orchestration ---
 
-# TODO: Define the Research Loop
-# Use LoopAgent to cycle through Researcher -> Judge -> EscalationChecker.
+research_loop = LoopAgent(
+    name="research_loop",
+    description="Iteratively researches and judges until quality standards are met.",
+    sub_agents=[researcher, judge, escalation_checker],
+    max_iterations=3,
+)
 
-research_loop = None
-
-# TODO: Define the Root Agent (Pipeline)
-# Use SequentialAgent to run the Research Loop followed by the Content Builder.
-
-root_agent = None
+root_agent = SequentialAgent(
+    name="course_creation_pipeline",
+    description="A pipeline that researches a topic and then builds a course from it.",
+    sub_agents=[research_loop, content_builder],
+)
 
