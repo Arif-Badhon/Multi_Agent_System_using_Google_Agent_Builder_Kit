@@ -59,7 +59,24 @@ To avoid duplication, these files are linked into respective subdirectories as [
     ```bash
     ./run_local.sh
     ```
-    This will start all 4 agents and the web app in background processes
+    This will start all 4 agents and the web app in background processes.
+
+## Troubleshooting
+
+### Authentication Issues
+If you encounter `DefaultCredentialsError` or "App Blocked", try:
+```bash
+gcloud auth login --update-adc
+```
+
+### Runtime Errors
+If you see Pydantic or schema errors, ensure you are running with `uv run` and that the patches in `agents/researcher/agent.py` are present.
+
+### Project Configuration
+Ensure your `.env` file has the correct `GOOGLE_CLOUD_PROJECT` set:
+```bash
+gcloud config set project <YOUR_PROJECT_ID>
+```
 
 4.  **Access the App:**
     Open **http://localhost:8000** in your browser.
